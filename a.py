@@ -1,11 +1,14 @@
 import os
+import sys
 
-user_input = input("глубина поиска (по умолчанию 0): ")
-
-if user_input == "":
-    max_l = 0
+if len(sys.argv) > 1:
+    try:
+        max_l = int(sys.argv[1])
+    except ValueError:
+        print("ошибка: глубина должна быть числом!")
+        sys.exit(1)
 else:
-    max_l = int(user_input)
+    max_l = 0
 
 
 def print_tree(directory_path, curr_l=0, max_l=0):
